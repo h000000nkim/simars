@@ -128,17 +128,6 @@ class Fastrs:
         result = result[["token", "x", "y"]]
         return result
 
-    def _create_embeddings_dataframe(self, reduced_data: pd.DataFrame) -> pd.DataFrame:
-        """임베딩을 DataFrame으로 변환 (차원축소 데이터 활용)"""
-        kv = self.model.wv
-        words = list(kv.key_to_index.keys())
-        
-        # reduced_data에 token 정보 추가
-        df = reduced_data.copy()
-        df["token"] = words[:len(df)]  # 길이가 맞지 않을 수 있으므로 조정
-        
-        return df
-
     def _add_answer_info(
         self, 
         df: pd.DataFrame, 
